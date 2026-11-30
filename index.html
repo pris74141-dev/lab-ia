@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090711">
-<title>LAB Academy — Área do aluno</title>
-<meta name="description" content="LAB Academy — aprenda inteligência artificial na prática.">
+<title>LAB Academy — seu espaço de criação com IA</title>
+<meta name="description" content="LAB Academy — orientação prática para explorar e criar com inteligência artificial.">
 <style>
 :root{color-scheme:dark;--bg:#090811;--panel:#12101c;--panel2:#191526;--line:#ffffff12;--purple:#9657f5;--violet:#bd83ff;--text:#f8f5ff;--muted:#a9a2b8;--green:#83dfb2}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}.app{min-height:100vh;display:grid;grid-template-columns:248px 1fr;background:radial-gradient(ellipse at 75% -10%,#54258b33,transparent 38%),var(--bg)}
@@ -22,11 +22,11 @@ main{min-width:0}.topbar{height:76px;border-bottom:1px solid var(--line);display
 <div class="brand">LAB <b>ACADEMY</b><small>APRENDA · EXPERIMENTE · CRIE</small></div>
 <div class="navlabel">ESPAÇO DO ALUNO</div>
 <nav class="nav">
-<button class="active" data-view="inicio"><span class="ico">⌂</span> Visão geral</button>
-<button data-view="aulas"><span class="ico">▶</span> Minhas aulas</button>
+<button class="active" data-view="inicio"><span class="ico">⌂</span> Início</button>
+<button data-view="aulas"><span class="ico">▶</span> Conteúdos e orientações</button>
 <button data-view="prompts"><span class="ico">⌘</span> Prompts selecionados</button>
 <button data-view="galeria"><span class="ico">▣</span> Galeria completa <span style="margin-left:auto;color:#c89aff;font-size:10px">🔒</span></button>
-<button data-view="trilha"><span class="ico">◇</span> Minha trilha</button>
+<button data-view="trilha"><span class="ico">◇</span> Por onde começar</button>
 </nav>
 <div class="navlabel" style="margin-top:20px">AJUDA</div>
 <nav class="nav"><button data-view="suporte"><span class="ico">✳</span> Suporte e comunidade</button></nav>
@@ -36,17 +36,17 @@ main{min-width:0}.topbar{height:76px;border-bottom:1px solid var(--line);display
 <header class="topbar"><div class="topleft"><button class="menu" id="menu" aria-label="Abrir menu">☰</button><div class="mobilebrand">LAB <b>ACADEMY</b></div><div class="crumb">Área do aluno / <b id="crumb">Visão geral</b></div></div><div class="user"><span>Olá, aluno(a)</span><div class="avatar">LA</div></div></header>
 <div class="content">
 <section class="view active" id="inicio">
-<div class="welcome"><div><div class="eyebrow">SEU ESPAÇO DE APRENDIZADO</div><h1>Bem-vindo(a) à LAB Academy.</h1><p>Seu próximo passo no universo da inteligência artificial começa aqui.</p></div><span class="date">APRENDA NO SEU RITMO</span></div>
-<div class="hero"><div><div class="eyebrow">UMA NOVA POSSIBILIDADE COMEÇA AGORA</div><h2>Aprenda. Experimente. Crie.</h2><p>Conheça as ferramentas, pratique seus prompts e descubra novas formas de criar com inteligência artificial. Sua jornada começa pelo básico.</p><button class="btn" data-go="aulas">COMEÇAR A EXPLORAR&nbsp; →</button></div><div class="hero-mark"><span>LA.</span></div></div>
+<div class="welcome"><div><div class="eyebrow">SEU ESPAÇO DE CRIAÇÃO</div><h1>Bem-vindo(a) à LAB Academy.</h1><p>Um lugar para entender as ferramentas, aprender a usar prompts e criar com inteligência artificial.</p></div><span class="date">APRENDA NO SEU RITMO</span></div>
+<div class="hero"><div><div class="eyebrow">UMA NOVA POSSIBILIDADE COMEÇA AGORA</div><h2>Aprenda. Experimente. Crie.</h2><p>Conheça as ferramentas, pratique seus prompts e descubra novas formas de criar com inteligência artificial. Sua jornada começa pelo básico.</p><button class="btn" data-go="aulas">VER POR ONDE COMEÇAR&nbsp; →</button></div><div class="hero-mark"><span>LA.</span></div></div>
 <div class="stats"><div class="stat"><small>SEU CONTEÚDO</small><strong>Organizado</strong><span>Aulas por etapas</span></div><div class="stat"><small>ÁREA DE PRÁTICA</small><strong>Prompts</strong><span>Exemplos para explorar</span></div><div class="stat"><small>COMUNIDADE</small><strong>Juntos</strong><span>Aprenda com apoio</span></div></div>
-<div class="sectionhead"><h2>Comece por aqui</h2><button data-go="aulas">Ver todos os módulos →</button></div>
+<div class="sectionhead"><h2>Comece por aqui</h2><button data-go="aulas">Explorar conteúdos →</button></div>
 <div class="modules">
 <article class="module"><div class="thumb">✧</div><div class="modulebody"><span class="tag">MÓDULO 01 · FUNDAMENTOS</span><h3>Primeiros passos com IA</h3><p>Entenda o que é inteligência artificial e como começar.</p><button data-go="aulas">Explorar módulo</button></div></article>
 <article class="module"><div class="thumb">⌘</div><div class="modulebody"><span class="tag">MÓDULO 02 · PROMPTS</span><h3>A arte de conversar com a IA</h3><p>Aprenda a estruturar instruções mais claras e úteis.</p><button data-go="prompts">Ver biblioteca</button></div></article>
 <article class="module"><div class="thumb">▶</div><div class="modulebody"><span class="tag">MÓDULO 03 · VÍDEOS</span><h3>Criação de vídeos com IA</h3><p>Explore movimento, cenas e possibilidades visuais.</p><button data-go="aulas">Explorar módulo</button></div></article>
 </div>
 </section>
-<section class="view" id="aulas"><div class="welcome"><div><div class="eyebrow">CONTEÚDO DO CURSO</div><h1>Minhas aulas</h1><p>Uma trilha introdutória para aprender inteligência artificial na prática.</p></div></div><div class="modules">
+<section class="view" id="aulas"><div class="welcome"><div><div class="eyebrow">EXPLORE A PLATAFORMA</div><h1>Minhas aulas</h1><p>Orientações simples e organizadas para você saber por onde começar e como colocar cada ferramenta em prática.</p></div></div><div class="modules">
 <article class="module"><div class="thumb">✧</div><div class="modulebody"><span class="tag">MÓDULO 01</span><h3>Fundamentos da IA</h3><p>Conceitos essenciais para quem está começando do zero.</p><div class="bar"><i></i></div><button onclick="alert('As aulas deste módulo serão adicionadas aqui.')">Ver aulas</button></div></article>
 <article class="module"><div class="thumb">⌘</div><div class="modulebody"><span class="tag">MÓDULO 02</span><h3>Prompts na prática</h3><p>Como escrever, testar e aprimorar seus comandos.</p><div class="bar"><i></i></div><button onclick="alert('As aulas deste módulo serão adicionadas aqui.')">Ver aulas</button></div></article>
 <article class="module"><div class="thumb">▧</div><div class="modulebody"><span class="tag">MÓDULO 03</span><h3>Criação de imagens</h3><p>Conheça ferramentas e princípios para criar imagens.</p><div class="bar"><i></i></div><button onclick="alert('As aulas deste módulo serão adicionadas aqui.')">Ver aulas</button></div></article>
@@ -59,7 +59,7 @@ main{min-width:0}.topbar{height:76px;border-bottom:1px solid var(--line);display
 <article class="prompt"><h3>02 · Movimento para vídeo</h3><p>Organize a ação e o movimento de uma cena.</p><code>O personagem [ação] de forma natural e contínua. A câmera realiza [movimento de câmera], mantendo a aparência e as características do personagem consistentes.</code><button onclick="copyPrompt(this)">Copiar prompt</button></article>
 <article class="prompt"><h3>03 · Melhorar uma instrução</h3><p>Peça à IA para ajudar a deixar seu comando mais claro.</p><code>Analise este prompt: [cole aqui]. Reescreva de forma mais específica e organizada. Preserve minha intenção e destaque os detalhes que estão faltando.</code><button onclick="copyPrompt(this)">Copiar prompt</button></article>
 <article class="prompt"><h3>04 · Ideias de conteúdo</h3><p>Um exercício para explorar possibilidades criativas.</p><code>Gere 5 ideias de conteúdo sobre [tema] para [público]. Para cada ideia, sugira um formato, uma abertura que desperte curiosidade e um roteiro breve.</code><button onclick="copyPrompt(this)">Copiar prompt</button></article>
-</div><p class="muted" style="margin-top:18px">Esta biblioteca será ampliada com os prompts e exemplos das aulas.</p></section>
+</div><p class="muted" style="margin-top:18px">Estes são exemplos iniciais. Os prompts selecionados e os vídeos serão organizados por você na biblioteca.</p></section>
 <section class="view" id="galeria">
 <div class="welcome"><div><div class="eyebrow">CONTEÚDO ESPECIAL</div><h1>Galeria de prompts</h1><p>Vídeos demonstrativos de ações e movimentos, cada um com seu prompt para copiar e adaptar.</p></div><span class="date">MÓDULO 07</span></div>
 <div class="panel" style="border-color:#a66aff55;background:radial-gradient(ellipse at 90% 0%,#9a5bf52b,transparent 48%),#15121f;margin-bottom:18px">
@@ -76,7 +76,7 @@ main{min-width:0}.topbar{height:76px;border-bottom:1px solid var(--line);display
 </div>
 <p class="muted" style="margin-top:16px">Esta é uma prévia visual. Os vídeos reais e os prompts escolhidos por você serão inseridos na galeria final.</p>
 </section>
-<section class="view" id="trilha"><div class="welcome"><div><div class="eyebrow">SEU CAMINHO</div><h1>Minha trilha</h1><p>Aprenda em etapas. Não precisa correr: o importante é praticar.</p></div></div><div class="lessonlist">
+<section class="view" id="trilha"><div class="welcome"><div><div class="eyebrow">GUIA DE ORIENTAÇÃO</div><h1>Minha trilha</h1><p>Um caminho de referência para explorar a inteligência artificial sem ficar perdido.</p></div></div><div class="lessonlist">
 <div class="lesson"><div class="play">01</div><div><strong>Conhecer a inteligência artificial</strong><small>Comece entendendo os conceitos básicos.</small></div><span class="tag">INÍCIO</span></div>
 <div class="lesson"><div class="play">02</div><div><strong>Aprender a escrever prompts</strong><small>Transforme ideias em instruções claras.</small></div></div>
 <div class="lesson"><div class="play">03</div><div><strong>Experimentar criação visual</strong><small>Explore imagens, cenas e estilos.</small></div></div>
@@ -88,7 +88,7 @@ main{min-width:0}.topbar{height:76px;border-bottom:1px solid var(--line);display
 </main>
 </div>
 <script>
-const labels={inicio:'Visão geral',aulas:'Minhas aulas',prompts:'Prompts selecionados',galeria:'Galeria completa',trilha:'Minha trilha',suporte:'Suporte e comunidade'};
+const labels={inicio:'Início',aulas:'Conteúdos e orientações',prompts:'Prompts selecionados',galeria:'Galeria completa',trilha:'Por onde começar',suporte:'Suporte e comunidade'};
 function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===name));document.querySelectorAll('.nav button[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));document.getElementById('crumb').textContent=labels[name]||'Visão geral';document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();showView(b.dataset.go)}));
