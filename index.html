@@ -26,6 +26,7 @@ main{min-width:0}.topbar{height:76px;border-bottom:1px solid var(--line);display
 <button data-view="aulas"><span class="ico">▶</span> Conteúdos e orientações</button>
 <button data-view="prompts"><span class="ico">⌘</span> Prompts selecionados</button>
 <button data-view="galeria"><span class="ico">▣</span> Galeria completa <span style="margin-left:auto;color:#c89aff;font-size:10px">🔒</span></button>
+<button data-view="reverse"><span class="ico">✦</span> LAB Reverse</button>
 <button data-view="trilha"><span class="ico">◇</span> Por onde começar</button>
 </nav>
 <div class="navlabel" style="margin-top:20px">AJUDA</div>
@@ -76,6 +77,7 @@ main{min-width:0}.topbar{height:76px;border-bottom:1px solid var(--line);display
 </div>
 <p class="muted" style="margin-top:16px">Esta é uma prévia visual. Os vídeos reais e os prompts escolhidos por você serão inseridos na galeria final.</p>
 </section>
+<section class="view" id="reverse"><div class="welcome"><div><div class="eyebrow">FERRAMENTA DE CRIAÇÃO</div><h1>LAB Reverse</h1><p>Recrie ambientes, poses, iluminação e enquadramentos com sua própria IA.</p></div></div><div class="panel" style="margin-bottom:16px;border-color:#a66aff55"><h2 style="font-size:17px">✦ Recomendação de uso</h2><p class="muted">Prefira o modelo Pro do Gemini, quando disponível na sua conta, para análises mais detalhadas. A versão gratuita também pode ser utilizada, mas possui limites de uso que podem variar. Não é necessário contratar uma assinatura para começar.</p></div><div class="lessonlist"><article class="prompt"><span class="tag">PASSO 01</span><h3>Copie a instrução</h3><code>Não descrever a pessoa que esta na foto, pois será substituída, foque apenas no contexto da imagem enviada.</code><button onclick="copyPrompt(this)">Copiar prompt</button></article><article class="prompt"><span class="tag">PASSO 02</span><h3>Envie sua imagem ao agente</h3><p>Abra o agente no Gemini, anexe a imagem de referência e cole a instrução copiada. Selecione Pro, se disponível.</p><a class="btn" style="display:inline-block" href="https://gemini.google.com/gem/295d1db2e279?usp=sharing" target="_blank" rel="noopener noreferrer">ACESSAR AGENTE ↗</a></article><article class="prompt"><span class="tag">PASSO 03</span><h3>Copie o JSON</h3><p>Copie o prompt estruturado gerado pelo agente. Confira se ele descreve o contexto e a pose sem reproduzir a identidade da pessoa original.</p></article><article class="prompt"><span class="tag">PASSO 04</span><h3>Recrie sua imagem no Flow</h3><p>Envie a imagem da sua própria IA junto com o JSON. O resultado pode variar conforme a ferramenta.</p><a class="btn" style="display:inline-block" href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener noreferrer">ABRIR GOOGLE FLOW ↗</a></article></div><p class="muted">O agente funciona externamente no Gemini, com sua própria conta e seus limites de utilização.</p></section>
 <section class="view" id="trilha"><div class="welcome"><div><div class="eyebrow">GUIA DE ORIENTAÇÃO</div><h1>Minha trilha</h1><p>Um caminho de referência para explorar a inteligência artificial sem ficar perdido.</p></div></div><div class="lessonlist">
 <div class="lesson"><div class="play">01</div><div><strong>Conhecer a inteligência artificial</strong><small>Comece entendendo os conceitos básicos.</small></div><span class="tag">INÍCIO</span></div>
 <div class="lesson"><div class="play">02</div><div><strong>Aprender a escrever prompts</strong><small>Transforme ideias em instruções claras.</small></div></div>
@@ -88,7 +90,7 @@ main{min-width:0}.topbar{height:76px;border-bottom:1px solid var(--line);display
 </main>
 </div>
 <script>
-const labels={inicio:'Início',aulas:'Conteúdos e orientações',prompts:'Prompts selecionados',galeria:'Galeria completa',trilha:'Por onde começar',suporte:'Suporte e comunidade'};
+const labels={inicio:'Início',aulas:'Conteúdos e orientações',prompts:'Prompts selecionados',galeria:'Galeria completa',reverse:'LAB Reverse',trilha:'Por onde começar',suporte:'Suporte e comunidade'};
 function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===name));document.querySelectorAll('.nav button[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));document.getElementById('crumb').textContent=labels[name]||'Visão geral';document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();showView(b.dataset.go)}));
