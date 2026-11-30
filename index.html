@@ -24,7 +24,8 @@ main{min-width:0}.topbar{height:76px;border-bottom:1px solid var(--line);display
 <nav class="nav">
 <button class="active" data-view="inicio"><span class="ico">⌂</span> Visão geral</button>
 <button data-view="aulas"><span class="ico">▶</span> Minhas aulas</button>
-<button data-view="prompts"><span class="ico">⌘</span> Biblioteca de prompts</button>
+<button data-view="prompts"><span class="ico">⌘</span> Prompts selecionados</button>
+<button data-view="galeria"><span class="ico">▣</span> Galeria completa <span style="margin-left:auto;color:#c89aff;font-size:10px">🔒</span></button>
 <button data-view="trilha"><span class="ico">◇</span> Minha trilha</button>
 </nav>
 <div class="navlabel" style="margin-top:20px">AJUDA</div>
@@ -59,6 +60,22 @@ main{min-width:0}.topbar{height:76px;border-bottom:1px solid var(--line);display
 <article class="prompt"><h3>03 · Melhorar uma instrução</h3><p>Peça à IA para ajudar a deixar seu comando mais claro.</p><code>Analise este prompt: [cole aqui]. Reescreva de forma mais específica e organizada. Preserve minha intenção e destaque os detalhes que estão faltando.</code><button onclick="copyPrompt(this)">Copiar prompt</button></article>
 <article class="prompt"><h3>04 · Ideias de conteúdo</h3><p>Um exercício para explorar possibilidades criativas.</p><code>Gere 5 ideias de conteúdo sobre [tema] para [público]. Para cada ideia, sugira um formato, uma abertura que desperte curiosidade e um roteiro breve.</code><button onclick="copyPrompt(this)">Copiar prompt</button></article>
 </div><p class="muted" style="margin-top:18px">Esta biblioteca será ampliada com os prompts e exemplos das aulas.</p></section>
+<section class="view" id="galeria">
+<div class="welcome"><div><div class="eyebrow">CONTEÚDO ESPECIAL</div><h1>Galeria de prompts</h1><p>Vídeos demonstrativos de ações e movimentos, cada um com seu prompt para copiar e adaptar.</p></div><span class="date">MÓDULO 07</span></div>
+<div class="panel" style="border-color:#a66aff55;background:radial-gradient(ellipse at 90% 0%,#9a5bf52b,transparent 48%),#15121f;margin-bottom:18px">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span style="font-size:22px">🔒</span><span class="tag">GALERIA COMPLETA BLOQUEADA</span></div>
+<h2 style="font-size:20px;margin:0 0 8px">Não quer esperar os 7 dias?</h2>
+<p class="muted" style="margin:0 0 15px;max-width:650px">Durante os primeiros sete dias, você pode aproveitar os prompts selecionados. Quer liberar a galeria completa antes? Fale comigo pelo WhatsApp para receber as informações de pagamento via Pix.</p>
+<button class="btn" onclick="alert('O link do seu WhatsApp será ativado assim que você me enviar o número com DDD.')">QUERO LIBERAR A GALERIA AGORA&nbsp; ↗</button>
+<p style="font-size:10px;color:#8f879e;margin:12px 0 0">Após a confirmação do Pix, a galeria completa será liberada.</p>
+</div>
+<div class="sectionhead"><h2>Prévia da galeria</h2><span class="tag">ACESSO ANTECIPADO</span></div>
+<div class="librarygrid">
+<article class="prompt"><div style="height:145px;border-radius:10px;background:linear-gradient(135deg,#241631,#110e19);display:grid;place-items:center;margin-bottom:13px"><span style="font-size:34px">▶</span></div><h3>Movimento: acenando</h3><p>Vídeo demonstrativo da personagem acenando para a câmera.</p><code>A personagem olha para a câmera, sorri e acena suavemente com uma das mãos, em um movimento natural e contínuo.</code><button onclick="copyPrompt(this)">Copiar prompt de exemplo</button></article>
+<article class="prompt"><div style="height:145px;border-radius:10px;background:linear-gradient(135deg,#241631,#110e19);display:grid;place-items:center;margin-bottom:13px"><span style="font-size:34px">▶</span></div><h3>Movimento: mandando beijo</h3><p>Vídeo demonstrativo da personagem mandando um beijo.</p><code>A personagem sorri, leva a mão até a boca e manda um beijo em direção à câmera, com gesto delicado e natural.</code><button onclick="copyPrompt(this)">Copiar prompt de exemplo</button></article>
+</div>
+<p class="muted" style="margin-top:16px">Esta é uma prévia visual. Os vídeos reais e os prompts escolhidos por você serão inseridos na galeria final.</p>
+</section>
 <section class="view" id="trilha"><div class="welcome"><div><div class="eyebrow">SEU CAMINHO</div><h1>Minha trilha</h1><p>Aprenda em etapas. Não precisa correr: o importante é praticar.</p></div></div><div class="lessonlist">
 <div class="lesson"><div class="play">01</div><div><strong>Conhecer a inteligência artificial</strong><small>Comece entendendo os conceitos básicos.</small></div><span class="tag">INÍCIO</span></div>
 <div class="lesson"><div class="play">02</div><div><strong>Aprender a escrever prompts</strong><small>Transforme ideias em instruções claras.</small></div></div>
@@ -71,7 +88,7 @@ main{min-width:0}.topbar{height:76px;border-bottom:1px solid var(--line);display
 </main>
 </div>
 <script>
-const labels={inicio:'Visão geral',aulas:'Minhas aulas',prompts:'Biblioteca de prompts',trilha:'Minha trilha',suporte:'Suporte e comunidade'};
+const labels={inicio:'Visão geral',aulas:'Minhas aulas',prompts:'Prompts selecionados',galeria:'Galeria completa',trilha:'Minha trilha',suporte:'Suporte e comunidade'};
 function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===name));document.querySelectorAll('.nav button[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));document.getElementById('crumb').textContent=labels[name]||'Visão geral';document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();showView(b.dataset.go)}));
