@@ -4,24 +4,78 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090711">
-<title>LAB IA — Explore o universo da Inteligência Artificial</title>
-<meta name="description" content="Aprenda a criar com inteligência artificial, dominar prompts e explorar vídeos com IA no seu ritmo.">
+<title>LAB IA — Comece do zero. Aprenda IA na prática.</title>
+<meta name="description" content="Um curso introdutório para entender a inteligência artificial, aprender a criar com prompts e explorar possibilidades no digital.">
 <style>
-:root{color-scheme:dark;--bg:#090711;--panel:#12101d;--purple:#9b5cff;--pink:#d18aff;--muted:#b8b2c7;--white:#fbf9ff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#32145a55,transparent 38%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.logo{font-size:1.2rem;font-weight:900;letter-spacing:.16em}.logo span{color:var(--pink)}.nav a.cta,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:12px 20px;font-weight:750;background:linear-gradient(110deg,#8b43ed,#bd68ed);color:white;box-shadow:0 8px 30px #9b5cff38}.hero{padding:90px 0 100px;text-align:center}.eyebrow{display:inline-block;color:#d9b8ff;border:1px solid #9b5cff66;background:#9b5cff16;border-radius:999px;padding:6px 14px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}.hero h1{font-size:clamp(2.6rem,7vw,5.4rem);line-height:1.04;letter-spacing:-.055em;max-width:850px;margin:25px auto}.hero h1 em{font-style:normal;background:linear-gradient(90deg,#b77cff,#e0a4ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:650px;margin:0 auto 30px;color:var(--muted);font-size:1.12rem}.actions{display:flex;gap:13px;justify-content:center;flex-wrap:wrap}.btn.secondary{background:transparent;border:1px solid #ffffff35;box-shadow:none}.section{padding:65px 0}.section h2{text-align:center;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;margin:0 0 14px;letter-spacing:-.035em}.lead{text-align:center;color:var(--muted);max-width:650px;margin:0 auto 36px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:linear-gradient(145deg,#191426,#100e18);border:1px solid #ffffff13;border-radius:22px;padding:26px}.icon{width:46px;height:46px;border-radius:14px;background:#9b5cff22;display:grid;place-items:center;font-size:1.35rem;margin-bottom:18px}.card h3{margin:0 0 8px;font-size:1.15rem}.card p{color:var(--muted);margin:0;font-size:.96rem}.band{margin:45px 0;padding:45px 30px;text-align:center;border:1px solid #a66aff55;border-radius:26px;background:radial-gradient(ellipse at top,#6f36a733,transparent 65%),#151020}.band p{color:var(--muted);max-width:620px;margin:12px auto 24px}.footer{padding:30px 0 45px;text-align:center;color:#928ba3;font-size:.9rem;border-top:1px solid #ffffff12}.footer strong{color:#e8d7ff}
-@media(max-width:760px){.hero{padding:65px 0 75px}.cards{grid-template-columns:1fr}.section{padding:48px 0}.nav{padding:17px 0}.nav .cta{padding:10px 14px;font-size:.88rem}}
+:root{color-scheme:dark;--bg:#090711;--panel:#141020;--panel2:#1b142b;--purple:#9957f5;--pink:#d49aff;--muted:#bdb5ca;--white:#fffaff;--line:#ffffff18}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -5%,#54228a55,transparent 38%),radial-gradient(ellipse at 0% 42%,#32145a22,transparent 30%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 42px));margin:auto}
+header{position:relative;z-index:2}.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line)}.logo{font-size:1.25rem;font-weight:950;letter-spacing:.16em}.logo span{color:var(--pink)}.navlinks{display:flex;gap:25px;color:#d2cada;font-size:.92rem}.navlinks a:hover{color:var(--pink)}.pill,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:12px 21px;font-weight:800;background:linear-gradient(110deg,#8240e8,#bd69ed);color:white;box-shadow:0 9px 34px #9b5cff38}.pill{padding:10px 17px;font-size:.9rem}
+.hero{padding:88px 0 82px;text-align:center}.eyebrow{display:inline-flex;gap:9px;align-items:center;color:#e0c5ff;border:1px solid #a66aff66;background:#9b5cff16;border-radius:999px;padding:7px 15px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:#d69bff;box-shadow:0 0 12px #d69bff}.hero h1{font-size:clamp(2.65rem,7vw,5.4rem);line-height:1.04;letter-spacing:-.06em;max-width:900px;margin:25px auto 20px}.gradient{background:linear-gradient(90deg,#b77cff,#e4adff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:720px;margin:0 auto 29px;color:var(--muted);font-size:1.12rem}.actions{display:flex;gap:13px;justify-content:center;flex-wrap:wrap}.btn.secondary{background:transparent;border:1px solid #ffffff35;box-shadow:none}.micro{margin-top:20px;color:#958ba6;font-size:.86rem}
+.trust{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:38px}.trust span{border:1px solid var(--line);background:#ffffff08;padding:8px 14px;border-radius:999px;color:#d8d0e2;font-size:.86rem}
+.section{padding:68px 0}.section h2{text-align:center;font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.14;margin:0 0 15px;letter-spacing:-.04em}.lead{text-align:center;color:var(--muted);max-width:700px;margin:0 auto 38px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:linear-gradient(145deg,#1b1529,#100e18);border:1px solid var(--line);border-radius:22px;padding:25px;min-height:220px}.icon{width:47px;height:47px;border-radius:15px;background:#9b5cff22;border:1px solid #a66aff33;display:grid;place-items:center;font-size:1.35rem;margin-bottom:17px}.card h3{margin:0 0 8px;font-size:1.13rem}.card p{color:var(--muted);margin:0;font-size:.95rem}
+.path{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pathitem{display:flex;gap:16px;padding:22px;border-radius:18px;border:1px solid var(--line);background:#ffffff08}.num{flex:0 0 34px;height:34px;border-radius:11px;background:#9b5cff2b;color:#e4caff;display:grid;place-items:center;font-weight:900}.pathitem h3{margin:0 0 5px;font-size:1.05rem}.pathitem p{margin:0;color:var(--muted);font-size:.93rem}
+.audience{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;background:linear-gradient(135deg,#211631,#100d18);border:1px solid #a66aff35;border-radius:26px;padding:35px}.audience h2{text-align:left}.audience p{color:var(--muted)}.checks{padding:0;margin:20px 0 0;list-style:none}.checks li{margin:10px 0;color:#e7dff0}.checks li:before{content:"✓";color:#d49aff;font-weight:900;margin-right:10px}
+.band{margin:25px 0 70px;padding:48px 28px;text-align:center;border:1px solid #a66aff55;border-radius:26px;background:radial-gradient(ellipse at top,#6f36a744,transparent 68%),#151020}.band h2{font-size:clamp(1.8rem,4vw,2.7rem);margin:0 0 10px}.band p{color:var(--muted);max-width:660px;margin:0 auto 24px}.note{text-align:center;color:#92899f;font-size:.82rem;max-width:760px;margin:0 auto 55px}
+.footer{padding:28px 0 42px;text-align:center;color:#928ba3;font-size:.9rem;border-top:1px solid var(--line)}.footer strong{color:#e8d7ff}
+@media(max-width:780px){.nav{padding:16px 0}.navlinks{display:none}.hero{padding:65px 0 60px}.cards{grid-template-columns:1fr}.card{min-height:0}.section{padding:52px 0}.path,.audience{grid-template-columns:1fr}.audience{padding:25px}.band{margin-bottom:45px}.hero p{font-size:1rem}}
 </style>
 </head>
 <body>
-<header class="wrap nav"><a class="logo" href="#">LAB <span>IA</span></a><a class="cta" href="https://chat.whatsapp.com/CPsBasIqsSM5vOCuJc00Jm?s=cl&p=a&iam=2" target="_blank" rel="noopener">Entrar na comunidade</a></header>
+<header class="wrap nav">
+<a class="logo" href="#">LAB <span>IA</span></a>
+<nav class="navlinks" aria-label="Navegação"><a href="#sobre">O curso</a><a href="#conteudo">O que você vai aprender</a><a href="#para-quem">Para quem é</a></nav>
+<a class="pill" href="https://chat.whatsapp.com/CPsBasIqsSM5vOCuJc00Jm?s=cl&p=a&iam=2" target="_blank" rel="noopener">Falar com a equipe</a>
+</header>
 <main>
-<section class="hero wrap"><span class="eyebrow">Aprenda • experimente • crie</span><h1>Não fique só na superfície.<br><em>Explore a IA.</em></h1><p>Um espaço para aprofundar seus conhecimentos em inteligência artificial, entender como os prompts funcionam e descobrir novas possibilidades de criação — inclusive em vídeos com IA.</p><div class="actions"><a class="btn" href="#conteudo">Conheça o LAB IA</a><a class="btn secondary" href="https://chat.whatsapp.com/CPsBasIqsSM5vOCuJc00Jm?s=cl&p=a&iam=2" target="_blank" rel="noopener">Fale com a comunidade</a></div></section>
-<section class="section wrap" id="conteudo"><h2>Conhecimento para criar com mais intenção.</h2><p class="lead">Mais do que copiar comandos: entenda os processos, teste possibilidades e desenvolva seu próprio olhar criativo.</p><div class="cards">
-<article class="card"><div class="icon">✦</div><h3>Domine os prompts</h3><p>Aprenda a estruturar instruções, detalhar ideias e orientar a inteligência artificial com mais clareza.</p></article>
-<article class="card"><div class="icon">▶</div><h3>Explore vídeos com IA</h3><p>Conheça recursos de movimento, cenas, continuidade e linguagem visual para criar vídeos.</p></article>
-<article class="card"><div class="icon">⌘</div><h3>Aprenda na prática</h3><p>Experimente ferramentas, observe resultados e evolua seu processo criativo passo a passo.</p></article>
-</div></section>
-<section class="wrap"><div class="band"><h2>Aprender também é trocar experiências.</h2><p>Faça parte da comunidade LAB IA para compartilhar descobertas, tirar dúvidas e continuar aprendendo junto.</p><a class="btn" href="https://chat.whatsapp.com/CPsBasIqsSM5vOCuJc00Jm?s=cl&p=a&iam=2" target="_blank" rel="noopener">Acessar grupo de suporte</a></div></section>
+<section class="hero wrap" id="sobre">
+<span class="eyebrow"><i class="dot"></i> Um primeiro passo no universo da IA</span>
+<h1>Você não precisa entender tudo de IA para <span class="gradient">começar a criar.</span></h1>
+<p>O LAB IA é um curso introdutório, pensado para quem está começando do zero e quer entender, experimentar e aprender a usar a inteligência artificial no dia a dia e no mundo digital.</p>
+<div class="actions"><a class="btn" href="#conteudo">Conheça o que tem dentro</a><a class="btn secondary" href="https://chat.whatsapp.com/CPsBasIqsSM5vOCuJc00Jm?s=cl&p=a&iam=2" target="_blank" rel="noopener">Conheça nossa comunidade</a></div>
+<div class="micro">Sem complicação. Sem promessas milagrosas. Aprendizado com direção.</div>
+<div class="trust"><span>✦ Do básico ao primeiro passo</span><span>▶ IA para criação de vídeos</span><span>⌘ Prompts na prática</span></div>
+</section>
+
+<section class="section wrap" id="conteudo">
+<h2>O que você vai encontrar no LAB IA</h2>
+<p class="lead">Uma trilha básica e direta ao ponto para você conhecer as ferramentas, entender como elas funcionam e descobrir o que é possível fazer com IA.</p>
+<div class="cards">
+<article class="card"><div class="icon">✧</div><h3>Fundamentos da inteligência artificial</h3><p>Entenda o que é IA, como começar a usar e conheça os conceitos essenciais sem precisar ter experiência.</p></article>
+<article class="card"><div class="icon">⌘</div><h3>Prompts: como conversar com a IA</h3><p>Aprenda a escrever instruções mais claras, organizar suas ideias e ajustar os comandos para chegar a resultados melhores.</p></article>
+<article class="card"><div class="icon">▶</div><h3>Criação de vídeos com IA</h3><p>Conheça os princípios dos prompts de movimento, cenas e vídeos, e explore ferramentas de criação.</p></article>
+<article class="card"><div class="icon">◈</div><h3>Imagem e personagens virtuais</h3><p>Dê os primeiros passos na criação de imagens e na construção de personagens e influenciadoras virtuais.</p></article>
+<article class="card"><div class="icon">✦</div><h3>Ferramentas e possibilidades</h3><p>Tenha contato com ferramentas de IA e entenda em quais situações elas podem ajudar nos seus projetos.</p></article>
+<article class="card"><div class="icon">↗</div><h3>IA aplicada ao digital</h3><p>Conheça caminhos para explorar a IA em conteúdos, produtos e projetos em ambientes como TikTok Shop, Shopee e Mercado Livre.</p></article>
+</div>
+</section>
+
+<section class="section wrap">
+<h2>Um caminho simples para sair do zero</h2>
+<p class="lead">Você não precisa chegar sabendo. A proposta é aprender por etapas, experimentar e construir uma base para continuar evoluindo.</p>
+<div class="path">
+<div class="pathitem"><span class="num">01</span><div><h3>Entenda o básico</h3><p>Conheça a inteligência artificial e descubra como começar a usar.</p></div></div>
+<div class="pathitem"><span class="num">02</span><div><h3>Aprenda a criar</h3><p>Pratique prompts e explore criações com imagem e vídeo.</p></div></div>
+<div class="pathitem"><span class="num">03</span><div><h3>Descubra aplicações</h3><p>Veja como essas habilidades podem ser usadas em projetos e atividades no digital.</p></div></div>
+<div class="pathitem"><span class="num">04</span><div><h3>Continue experimentando</h3><p>Use a comunidade para trocar experiências, compartilhar dúvidas e seguir aprendendo.</p></div></div>
+</div>
+</section>
+
+<section class="section wrap" id="para-quem">
+<div class="audience">
+<div><span class="eyebrow">Feito para iniciantes</span><h2>Se você ainda não sabe por onde começar, este espaço é para você.</h2><p>O LAB IA foi pensado para quem tem curiosidade sobre inteligência artificial, mas ainda sente falta de uma direção clara para dar os primeiros passos.</p></div>
+<div><ul class="checks"><li>Para quem nunca usou ferramentas de IA</li><li>Para quem quer aprender sem linguagem complicada</li><li>Para quem tem vontade de criar imagens e vídeos</li><li>Para quem quer conhecer possibilidades no digital</li><li>Para quem busca uma base inicial, sem um curso interminável</li></ul></div>
+</div>
+</section>
+
+<section class="wrap">
+<div class="band">
+<h2>Aprenda. Experimente. Descubra do que você é capaz.</h2>
+<p>Conheça o LAB IA e comece a construir sua base em inteligência artificial, no seu ritmo e com orientação para não ficar perdido no começo.</p>
+<a class="btn" href="https://chat.whatsapp.com/CPsBasIqsSM5vOCuJc00Jm?s=cl&p=a&iam=2" target="_blank" rel="noopener">Quero saber mais sobre o LAB IA</a>
+</div>
+</section>
+<p class="note">O LAB IA é uma proposta de aprendizado e orientação. Os resultados dependem da prática, das escolhas e da aplicação de cada aluno. Não há promessa ou garantia de ganhos financeiros.</p>
 </main>
-<footer class="footer"><div class="wrap"><strong>LAB IA</strong> — Explore. Aprenda. Crie.<br>© 2026 LAB IA. Todos os direitos reservados.</div></footer>
-</body></html>
+<footer class="footer"><div class="wrap"><strong>LAB IA</strong> — Aprenda · Experimente · Crie.<br>© 2026 LAB IA. Todos os direitos reservados.</div></footer>
+</body>
+</html>
