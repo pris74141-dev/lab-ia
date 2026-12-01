@@ -18,6 +18,7 @@ main{min-width:0}.topbar{height:76px;border-bottom:1px solid var(--line);display
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./lab-icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);</script>
 </head>
 <body>
 <div id="accessGate" style="padding:30px">Verificando acesso…</div><div class="app" id="studentApp" hidden>
