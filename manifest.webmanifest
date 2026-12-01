@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "LAB Academy",
+  "short_name": "LAB Academy",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#100b19",
+  "theme_color": "#090711",
+  "icons": [
+    {
+      "src": "lab-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
