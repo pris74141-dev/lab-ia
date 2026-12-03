@@ -20,7 +20,15 @@ main{min-width:0}.topbar{height:76px;border-bottom:1px solid var(--line);display
 <link rel="icon" type="image/png" href="/lab-ia/icon-192.png"><link rel="apple-touch-icon" href="/lab-ia/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);</script>
-</head>
+<style id="lab-premium-gallery">
+.librarygrid .prompt{padding:12px;border:1px solid transparent;border-radius:20px;background:linear-gradient(155deg,#21172e 0%,#15101e 55%,#100d17 100%) padding-box,linear-gradient(145deg,#b48ae0 0%,#694394 28%,#30223f 65%,#8255b5 100%) border-box;box-shadow:0 8px 24px #0005,inset 0 1px 0 #ffffff0d;transition:box-shadow .2s ease}
+.librarygrid .prompt video,.librarygrid .prompt img{display:block;box-sizing:border-box;border:1px solid #a879d977;border-radius:13px!important;box-shadow:0 0 0 3px #a879d912,0 5px 16px #0005;margin:8px 0 10px}
+.librarygrid .prompt h3{color:#f4eaff;line-height:1.4;font-weight:700}
+.librarygrid .prompt button{border:1px solid #a77ce0aa;background:linear-gradient(120deg,#442568,#29183f);color:#f5eaff;border-radius:10px;font-weight:700;letter-spacing:.035em;min-height:36px}
+.librarygrid .prompt button:focus-visible{outline:2px solid #d3b5ff;outline-offset:3px}
+@media(hover:hover){.librarygrid .prompt:hover{box-shadow:0 8px 28px #0007,0 0 15px #a879d92a}}
+@media(max-width:480px){.librarygrid .prompt{padding:8px;border-radius:16px}.librarygrid .prompt video,.librarygrid .prompt img{border-radius:10px!important}}
+</style></head>
 <body>
 <div id="accessGate" role="status"><div class="splashMark"><img src="/lab-ia/lab-icon.svg" alt=""></div><div class="splashBrand">LAB <b>ACADEMY</b></div><h1>Boas-vindas à <span>LAB.</span></h1><p>Seu próximo nível criativo começa aqui.</p><div class="splashTrack"><i></i></div><small>Preparando seu espaço de criação…</small></div><div class="app" id="studentApp" hidden>
 <aside class="sidebar" id="sidebar">
