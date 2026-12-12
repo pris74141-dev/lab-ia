@@ -101,6 +101,31 @@ body{font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;-webkit-f
 #prompts .prompt:has(.lab-media-prompt[open]) .lab-media-prompt,#galeria .prompt:has(.lab-media-prompt[open]) .lab-media-prompt{font-size:14px;padding:9px}
 #prompts .prompt:has(.lab-media-prompt[open]) .lab-prompt-text,#galeria .prompt:has(.lab-media-prompt[open]) .lab-prompt-text{font-size:14px;max-height:480px}
 #prompts .prompt:has(.lab-media-prompt[open]) .lab-media-title,#galeria .prompt:has(.lab-media-prompt[open]) .lab-media-title{font-size:13px;min-height:0}
+</style><style id="lab-video-catalog">
+#prompts .librarygrid,#galeria .librarygrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#prompts .librarygrid .lab-catalog-card,#galeria .librarygrid .lab-catalog-card{padding:9px}
+#prompts .lab-catalog-card .lab-media-title,#galeria .lab-catalog-card .lab-media-title{min-height:0;font-size:11px}
+#prompts .lab-catalog-card .lab-media-panel .lab-media-preview,#galeria .lab-catalog-card .lab-media-panel .lab-media-preview{max-height:400px!important}
+#prompts .lab-catalog-card .lab-card-heading h3,#galeria .lab-catalog-card .lab-card-heading h3{font-size:14px}
+#prompts .lab-catalog-card .lab-card-heading button,#galeria .lab-catalog-card .lab-card-heading button{font-size:10px;min-height:28px;padding:4px 6px}
+#prompts .lab-catalog-card .lab-card-category,#galeria .lab-catalog-card .lab-card-category{font-size:10px;min-height:1.65em}
+#prompts .lab-catalog-card .lab-media-platform,#galeria .lab-catalog-card .lab-media-platform{font-size:11px}
+#prompts .lab-catalog-card .lab-card-note,#galeria .lab-catalog-card .lab-card-note{display:none}
+#prompts .lab-catalog-card .lab-linked-image,#galeria .lab-catalog-card .lab-linked-image{margin-top:8px;padding:8px 5px;font-size:11px;min-height:38px;background:#191323;border:1px solid #a77ce066;color:#ddc5ff;letter-spacing:0}
+#prompts .librarygrid .lab-paired-card,#galeria .librarygrid .lab-paired-card{grid-column:1/-1}
+#prompts .librarygrid .lab-catalog-card:has(.lab-media-prompt[open]),#galeria .librarygrid .lab-catalog-card:has(.lab-media-prompt[open]){grid-column:1/-1}
+#prompts .lab-catalog-card:has(.lab-media-prompt[open]) .lab-card-note,#galeria .lab-catalog-card:has(.lab-media-prompt[open]) .lab-card-note{display:block}
+@container (min-width:700px){#prompts .librarygrid,#galeria .librarygrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@container (min-width:960px){#prompts .librarygrid,#galeria .librarygrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.lab-reference-dialog{box-sizing:border-box;width:min(94vw,720px);max-width:94vw;max-height:88dvh;padding:16px;background:#171021;color:#f6efff;border:1px solid #a77bd6;border-radius:18px;box-shadow:0 16px 70px #0009;overflow:auto}
+.lab-reference-dialog::backdrop{background:#08050ddb;backdrop-filter:blur(4px)}
+.lab-reference-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.lab-reference-header h2{font-size:16px;line-height:1.4;margin:0}
+.lab-reference-header button{flex-shrink:0;width:auto;padding:9px 12px;background:#382351;color:#fff;border:1px solid #a77ce0aa;border-radius:9px}
+.lab-reference-dialog .lab-reference-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+.lab-reference-dialog .lab-media-preview{max-height:54dvh!important;object-fit:contain!important}
+.lab-reference-dialog .lab-media-prompt,.lab-reference-dialog .lab-prompt-text{font-size:14px}
+.lab-reference-dialog .lab-media-panel button{font-size:12px;min-height:40px}
 </style></head>
 <body>
 <div id="accessGate" role="status"><div class="splashMark"><img src="/lab-ia/lab-icon.svg" alt=""></div><div class="splashBrand">LAB <b>ACADEMY</b></div><h1>Boas-vindas à <span>LAB.</span></h1><p>Seu próximo nível criativo começa aqui.</p><div class="splashTrack"><i></i></div><small>Preparando seu espaço de criação…</small></div><div class="app" id="studentApp" hidden>
@@ -386,14 +411,22 @@ function labMediaPanel(root,x,mode,paired){
  const b=document.createElement('button');b.type='button';b.textContent='COPIAR PROMPT';b.setAttribute('aria-label',isImage?'Copiar prompt da imagem':'Copiar prompt do vídeo');b.onclick=async()=>{try{await navigator.clipboard.writeText(value);b.textContent='Copiado!'}catch{b.textContent='Não foi possível copiar'}};panel.append(b)}
  return panel;
 }
+function labOpenReference(root,parts){
+ const dialog=document.createElement('dialog');dialog.className='lab-reference-dialog';dialog.setAttribute('aria-label','Imagens de referência do LAB '+promptNumbers.get(root.id));
+ const header=document.createElement('div');header.className='lab-reference-header';const heading=document.createElement('h2');heading.textContent='LAB '+promptNumbers.get(root.id)+' · Imagem de referência';const close=document.createElement('button');close.type='button';close.textContent='Fechar ×';close.setAttribute('aria-label','Fechar imagens de referência');close.onclick=()=>dialog.close();header.append(heading,close);dialog.append(header);
+ const grid=document.createElement('div');grid.className='librarygrid lab-reference-grid';
+ for(const x of parts.filter(hasLabImage)){const card=document.createElement('article');card.className='prompt';if(partsByRoot.get(root.id).length>1){const h=document.createElement('strong');h.className='lab-part-number';h.textContent='PT. '+String(x.part_number).padStart(2,'0');card.append(h)}card.append(labMediaPanel(root,x,'image',false));grid.append(card)}
+ dialog.append(grid);const cleanup=()=>{for(const img of dialog.querySelectorAll('img'))if(img.src.startsWith('blob:'))URL.revokeObjectURL(img.src);dialog.remove()};dialog.addEventListener('close',cleanup,{once:true});dialog.addEventListener('click',e=>{if(e.target===dialog){const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close()}});document.body.append(dialog);dialog.showModal();
+}
 function makeGroup(root,parts,mode,hasImages){
- const a=document.createElement('article');a.className='prompt';a.dataset.category=root.category||'';a.dataset.contentId=root.id;a.dataset.mediaMode=mode;
- const paired=mode==='video'&&parts.some(hasLabVideo)&&parts.some(hasLabImage);if(paired)a.classList.add('lab-paired-card');
+ const a=document.createElement('article');a.className='prompt lab-catalog-card';a.dataset.category=root.category||'';a.dataset.contentId=root.id;a.dataset.mediaMode=mode;
  const title=document.createElement('h3');title.textContent='LAB '+promptNumbers.get(root.id);
  const head=document.createElement('div');head.className='lab-card-heading';head.append(title);if(mode==='video')head.append(favButton(root.id,'lab_favorites'));a.append(head);
- const category=document.createElement('p');category.className='lab-card-category';category.textContent=(root.category||'').toUpperCase()+(parts.length>1?' · '+parts.length+' partes':'');a.append(category);
- for(const x of parts){const part=document.createElement('div');part.className='lab-card-part';if(partsByRoot.get(root.id).length>1){const h=document.createElement('strong');h.className='lab-part-number';h.textContent='PT. '+String(x.part_number).padStart(2,'0');part.append(h)}
- const row=document.createElement('div');row.className='lab-media-row';const image=mode==='image'||hasLabImage(x),video=mode==='video'&&hasLabVideo(x);if(image&&video)row.classList.add('lab-media-pair');if(image)row.append(labMediaPanel(root,x,'image',image&&video));if(video)row.append(labMediaPanel(root,x,'video',image&&video));if(!row.children.length)continue;part.append(row);a.append(part)}
+ const visible=mode==='video'?parts.filter(hasLabVideo):parts.filter(hasLabImage);
+ const category=document.createElement('p');category.className='lab-card-category';category.textContent=(root.category||'').toUpperCase()+(visible.length>1?' · '+visible.length+' partes':'');a.append(category);
+ for(const x of visible){const part=document.createElement('div');part.className='lab-card-part';if(partsByRoot.get(root.id).length>1){const h=document.createElement('strong');h.className='lab-part-number';h.textContent='PT. '+String(x.part_number).padStart(2,'0');part.append(h)}
+ const row=document.createElement('div');row.className='lab-media-row';row.append(labMediaPanel(root,x,mode,false));part.append(row);a.append(part)}
+ if(mode==='video'&&hasImages){const ref=document.createElement('button');ref.type='button';ref.className='lab-linked-image';ref.textContent='Ver imagem de referência';ref.setAttribute('aria-label','Ver imagem e prompt de referência do LAB '+promptNumbers.get(root.id));ref.onclick=()=>labOpenReference(root,parts);a.append(ref)}
  const note=document.createElement('p');note.className='lab-card-note';const strong=document.createElement('strong');strong.textContent='Atenção: ';note.append(strong,document.createTextNode('leia os prompts completos e siga as instruções antes de gerar seu conteúdo.'));a.append(note);return a;
 }
 for(const root of roots){const all=partsByRoot.get(root.id).sort((a,b)=>a.part_number-b.part_number);const videos=all.filter(hasLabVideo);const images=all.filter(hasLabImage);if(!full&&!starterIds.has(root.id))continue;const vTarget=full?gallery:selected,iTarget=full?galleryImages:selectedImages;if(videos.length)vTarget.append(makeGroup(root,all.filter(x=>hasLabVideo(x)||hasLabImage(x)),'video',images.length>0));if(images.length)iTarget.append(makeGroup(root,images,'image',false));}
